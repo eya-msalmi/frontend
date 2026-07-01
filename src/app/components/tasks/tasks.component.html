@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Task Board</h2>
+    <button class="btn-primary">+ New Task</button>
+  </div>
+
+  <div class="glass-panel">
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loader"></div>
+      <p>Loading tasks...</p>
+    </div>
+
+    <table *ngIf="!isLoading" class="modern-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Assigned To</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td style="font-weight: 500;">{{ task.title }}</td>
+          <td style="color: var(--text-secondary);">{{ task.description | slice:0:30 }}...</td>
+          <td>{{ task.assignedTo?.firstName }} {{ task.assignedTo?.lastName }}</td>
+          <td>{{ task.dueDate | date }}</td>
+          <td><span class="badge">{{ task.status }}</span></td>
+          <td>
+            <button class="btn-icon">✅</button>
+            <button class="btn-icon">✏️</button>
+          </td>
+        </tr>
+        <tr *ngIf="tasks.length === 0">
+          <td colspan="6" class="empty-state">No tasks found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

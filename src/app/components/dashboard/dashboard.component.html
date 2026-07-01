@@ -1,0 +1,49 @@
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"></div>
+      <h2>ERP System</h2>
+    </div>
+    
+    <nav class="nav-menu">
+      <a routerLink="/dashboard/home" routerLinkActive="active" class="nav-item">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a routerLink="/dashboard/employees" routerLinkActive="active" class="nav-item">
+        <span class="icon">👥</span> Employees
+      </a>
+      <a routerLink="/dashboard/leaves" routerLinkActive="active" class="nav-item">
+        <span class="icon">🏖️</span> Leaves
+      </a>
+      <a routerLink="/dashboard/tasks" routerLinkActive="active" class="nav-item">
+        <span class="icon">📋</span> Tasks
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-content">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." class="glass-input">
+      </div>
+      
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="name">{{ user?.username }}</span>
+          <span class="role">{{ user?.roles?.[0] }}</span>
+        </div>
+        <div class="avatar">{{ user?.username?.charAt(0) | uppercase }}</div>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

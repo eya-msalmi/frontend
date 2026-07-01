@@ -1,0 +1,47 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Employees Directory</h2>
+    <button class="btn-primary">+ Add Employee</button>
+  </div>
+
+  <div class="glass-panel">
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="loader"></div>
+      <p>Loading employees...</p>
+    </div>
+
+    <table *ngIf="!isLoading" class="modern-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Position</th>
+          <th>Department</th>
+          <th>Team</th>
+          <th>Hire Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of employees">
+          <td>
+            <div class="emp-profile">
+              <div class="emp-avatar">{{ emp.firstName.charAt(0) }}{{ emp.lastName.charAt(0) }}</div>
+              <span>{{ emp.firstName }} {{ emp.lastName }}</span>
+            </div>
+          </td>
+          <td>{{ emp.position }}</td>
+          <td><span class="badge">{{ emp.department?.name || 'N/A' }}</span></td>
+          <td>{{ emp.team?.name || 'N/A' }}</td>
+          <td>{{ emp.hireDate | date:'mediumDate' }}</td>
+          <td>
+            <button class="btn-icon">👁️</button>
+            <button class="btn-icon">✏️</button>
+          </td>
+        </tr>
+        <tr *ngIf="employees.length === 0">
+          <td colspan="6" class="empty-state">No employees found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
